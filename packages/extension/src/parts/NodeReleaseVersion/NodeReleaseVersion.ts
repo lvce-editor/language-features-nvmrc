@@ -10,13 +10,11 @@ export const getVersions = (
   const versions: string[] = []
   const seen = new Set<string>()
   for (const release of releases) {
-    if (typeof release.version !== 'string') {
-      continue
-    }
-    if (!nodeVersionRegex.test(release.version)) {
-      continue
-    }
-    if (seen.has(release.version)) {
+    if (
+      typeof release.version !== 'string' ||
+      !nodeVersionRegex.test(release.version) ||
+      seen.has(release.version)
+    ) {
       continue
     }
     seen.add(release.version)

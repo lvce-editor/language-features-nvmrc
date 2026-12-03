@@ -7,8 +7,20 @@ import {
 
 export const name = 'nvmrc.completion-v-prefix'
 
-export const test: Test = async (api) => {
-  await openNvmrcCompletion(api, releases, 'v')
+export const test: Test = async ({
+  Command,
+  Editor,
+  expect,
+  FileSystem,
+  Locator,
+  Main,
+  Workspace,
+}) => {
+  await openNvmrcCompletion(
+    { Command, Editor, FileSystem, Main, Workspace },
+    releases,
+    'v',
+  )
 
-  await expectCompletionItem(api, 0, 'v22.11.0')
+  await expectCompletionItem({ expect, Locator }, 0, 'v22.11.0')
 }

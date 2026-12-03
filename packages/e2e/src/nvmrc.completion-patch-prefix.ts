@@ -6,13 +6,21 @@ import {
 
 export const name = 'nvmrc.completion-patch-prefix'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({
+  Command,
+  Editor,
+  expect,
+  FileSystem,
+  Locator,
+  Main,
+  Workspace,
+}) => {
   await openNvmrcCompletion(
-    api,
+    { Command, Editor, FileSystem, Main, Workspace },
     [{ version: 'v22.11.1' }, { version: 'v22.11.0' }],
     'v22.11.',
   )
 
-  await expectCompletionItem(api, 0, 'v22.11.1')
-  await expectCompletionItem(api, 1, 'v22.11.0')
+  await expectCompletionItem({ expect, Locator }, 0, 'v22.11.1')
+  await expectCompletionItem({ expect, Locator }, 1, 'v22.11.0')
 }
