@@ -6,13 +6,21 @@ import {
 
 export const name = 'nvmrc.completion-deduplicates-releases'
 
-export const test: Test = async (api) => {
-  await openNvmrcCompletion(api, [
+export const test: Test = async ({
+  Command,
+  Editor,
+  expect,
+  FileSystem,
+  Locator,
+  Main,
+  Workspace,
+}) => {
+  await openNvmrcCompletion({ Command, Editor, FileSystem, Main, Workspace }, [
     { version: 'v22.11.0' },
     { version: 'v22.11.0' },
     { version: 'v20.18.1' },
   ])
 
-  await expectCompletionItem(api, 0, 'v22.11.0')
-  await expectCompletionItem(api, 1, 'v20.18.1')
+  await expectCompletionItem({ expect, Locator }, 0, 'v22.11.0')
+  await expectCompletionItem({ expect, Locator }, 1, 'v20.18.1')
 }

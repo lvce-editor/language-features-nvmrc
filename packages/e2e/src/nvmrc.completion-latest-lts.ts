@@ -6,12 +6,20 @@ import {
 
 export const name = 'nvmrc.completion-latest-lts'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({
+  Command,
+  Editor,
+  expect,
+  FileSystem,
+  Locator,
+  Main,
+  Workspace,
+}) => {
   await openNvmrcCompletion(
-    api,
+    { Command, Editor, FileSystem, Main, Workspace },
     [{ version: 'v24.4.1' }, { version: 'v22.17.0' }],
     'v22',
   )
 
-  await expectCompletionItem(api, 0, 'v22.17.0')
+  await expectCompletionItem({ expect, Locator }, 0, 'v22.17.0')
 }
