@@ -2,19 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'nvmrc.diagnostics-malformed-version'
 
-export const test: Test = async ({
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}) => {
+export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
+  await FileSystem.writeFile(`${tmpDir}/.nvmrc`, 'v24.19.')
   await Workspace.setUri(tmpDir)
   await Settings.update({ 'editor.diagnostics': true })
-  await FileSystem.writeFile(`${tmpDir}/.nvmrc`, 'v24.19.')
   await Main.openUri(`${tmpDir}/.nvmrc`)
   await Editor.setCursor(0, 7)
   await Editor.type(' ')

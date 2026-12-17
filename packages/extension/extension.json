@@ -5,18 +5,9 @@
   "repository": "https://github.com/lvce-editor/language-features-nvmrc",
   "browser": "dist/languageFeaturesNvmrcMain.js",
   "isolated": true,
-  "contentSecurityPolicy": [
-    "default-src 'none'",
-    "connect-src https://nodejs.org",
-    "script-src 'self'"
-  ],
+  "contentSecurityPolicy": ["default-src 'none'", "connect-src https://nodejs.org", "script-src 'self'"],
   "categories": ["Programming Languages"],
-  "activation": [
-    "onLanguage:nvmrc",
-    "onCompletion:nvmrc",
-    "onDiagnostic:nvmrc",
-    "onCommand:nvmrc.test.setNodeReleases"
-  ],
+  "activation": ["onLanguage:nvmrc", "onCompletion:nvmrc", "onDiagnostic:nvmrc", "onCommand:nvmrc.test.setNodeReleases"],
   "commands": [
     {
       "id": "nvmrc.test.setNodeReleases",

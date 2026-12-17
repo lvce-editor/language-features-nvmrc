@@ -11,27 +11,15 @@ interface TextDocument {
   readonly uri: string
 }
 
-const numericVersionRegex =
-  /^v?(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?$/
+const numericVersionRegex = /^v?(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?$/
 const ltsAliasRegex = /^lts\/(\*|[a-z\d][a-z\d-]*)$/i
-const knownAliases = new Set([
-  'default',
-  'iojs',
-  'node',
-  'stable',
-  'system',
-  'unstable',
-])
+const knownAliases = new Set(['default', 'iojs', 'node', 'stable', 'system', 'unstable'])
 
 export const id = 'nvmrc.provideDiagnostics'
 
 export const languageId = 'nvmrc'
 
-const toDiagnostic = (
-  entry: NvmrcEntry,
-  message: string,
-  type: 'error' | 'warning' = 'warning',
-): Diagnostic => {
+const toDiagnostic = (entry: NvmrcEntry, message: string, type: 'error' | 'warning' = 'warning'): Diagnostic => {
   return {
     columnIndex: entry.columnIndex,
     endColumnIndex: entry.endColumnIndex,
@@ -62,12 +50,7 @@ const getSyntaxDiagnostics = (
   readonly version?: NvmrcEntry
 } => {
   const result = NvmrcParser.parse(text)
-  const diagnostics = result.invalidEntries.map((entry) =>
-    toDiagnostic(
-      entry,
-      'Invalid .nvmrc syntax. Expected one key=value pair per line.',
-    ),
-  )
+  const diagnostics = result.invalidEntries.map((entry) => toDiagnostic(entry, 'Invalid .nvmrc syntax. Expected one key=value pair per line.'))
   if (result.versions.length === 0) {
     return {
       diagnostics: [...diagnostics, getMissingVersionDiagnostic()],
@@ -77,14 +60,7 @@ const getSyntaxDiagnostics = (
     return {
       diagnostics: [
         ...diagnostics,
-        ...result.versions
-          .slice(1)
-          .map((entry) =>
-            toDiagnostic(
-              entry,
-              'Invalid .nvmrc syntax. Expected exactly one Node.js version.',
-            ),
-          ),
+        ...result.versions.slice(1).map((entry) => toDiagnostic(entry, 'Invalid .nvmrc syntax. Expected exactly one Node.js version.')),
       ],
     }
   }
@@ -99,9 +75,7 @@ const getSyntaxDiagnostics = (
   }
 }
 
-const getVersionDiagnostic = async (
-  entry: NvmrcEntry,
-): Promise<Diagnostic | undefined> => {
+const getVersionDiagnostic = async (entry: NvmrcEntry): Promise<Diagnostic | undefined> => {
   const normalizedValue = entry.value.toLowerCase()
   if (knownAliases.has(normalizedValue)) {
     return undefined
@@ -118,11 +92,7 @@ const getVersionDiagnostic = async (
     return toDiagnostic(entry, `Node.js LTS alias not found: ${entry.value}`)
   }
   if (!numericVersionRegex.test(entry.value)) {
-    return toDiagnostic(
-      entry,
-      `Invalid Node.js version: ${entry.value}`,
-      'error',
-    )
+    return toDiagnostic(entry, `Invalid Node.js version: ${entry.value}`, 'error')
   }
   const releases = await NodeReleaseCache.get()
   if (NodeReleaseVersion.hasMatchingVersion(releases, entry.value)) {
@@ -131,9 +101,7 @@ const getVersionDiagnostic = async (
   return toDiagnostic(entry, `Node.js version not found: ${entry.value}`)
 }
 
-export const provideDiagnostics = async (
-  textDocument: TextDocument,
-): Promise<readonly Diagnostic[]> => {
+export const provideDiagnostics = async (textDocument: TextDocument): Promise<readonly Diagnostic[]> => {
   const { diagnostics, version } = getSyntaxDiagnostics(textDocument.text)
   if (!version) {
     return diagnostics

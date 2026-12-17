@@ -16,14 +16,7 @@ const { commitHash } = await exportStatic({
   root,
 })
 
-await cp(
-  path.join(root, 'dist2'),
-  path.join(
-    root,
-    'dist',
-    commitHash,
-    'extensions',
-    'builtin.language-features-nvmrc',
-  ),
-  { recursive: true, force: true },
-)
+await cp(path.join(root, 'dist2'), path.join(root, 'dist', commitHash, 'extensions', 'builtin.language-features-nvmrc'), {
+  recursive: true,
+  force: true,
+})

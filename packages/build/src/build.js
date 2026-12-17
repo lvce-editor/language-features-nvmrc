@@ -9,19 +9,14 @@ import { root } from './root.js'
 
 const extension = path.join(root, 'packages', 'extension')
 const require = createRequire(import.meta.url)
-const commonjs = /** @type {() => import('rollup').Plugin} */ (
-  require('@rollup/plugin-commonjs')
-)
+const commonjs = /** @type {() => import('rollup').Plugin} */ (require('@rollup/plugin-commonjs'))
 
 fs.rmSync(join(root, 'dist'), { recursive: true, force: true })
 
 fs.mkdirSync(path.join(root, 'dist'))
 
 fs.copyFileSync(join(root, 'README.md'), join(root, 'dist', 'README.md'))
-fs.copyFileSync(
-  join(extension, 'extension.json'),
-  join(root, 'dist', 'extension.json'),
-)
+fs.copyFileSync(join(extension, 'extension.json'), join(root, 'dist', 'extension.json'))
 
 const bundle = await rollup({
   input: join(extension, 'src', 'languageFeaturesNvmrcMain.ts'),

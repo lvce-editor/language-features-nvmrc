@@ -11,18 +11,10 @@
  * @param {string} [text]
  * @returns {Promise<void>}
  */
-export const openNvmrcCompletion = async (
-  { Command, Editor, FileSystem, Main, Workspace },
-  releases,
-  text = '',
-) => {
+export const openNvmrcCompletion = async ({ Command, Editor, FileSystem, Main, Workspace }, releases, text = '') => {
   const tmpDir = await FileSystem.getTmpDir()
   await Workspace.setPath(tmpDir)
-  await Command.execute(
-    'ExtensionHost.executeCommand',
-    'nvmrc.test.setNodeReleases',
-    releases,
-  )
+  await Command.execute('ExtensionHost.executeCommand', 'nvmrc.test.setNodeReleases', releases)
   await FileSystem.writeFile(`${tmpDir}/.nvmrc`, text)
   await Main.openUri(`${tmpDir}/.nvmrc`)
   await Editor.setCursor(0, text.length)
@@ -35,11 +27,7 @@ export const openNvmrcCompletion = async (
  * @param {string} label
  * @returns {Promise<void>}
  */
-export const expectCompletionItem = async (
-  { expect, Locator },
-  index,
-  label,
-) => {
+export const expectCompletionItem = async ({ expect, Locator }, index, label) => {
   const completions = Locator('#Completions')
   await expect(completions).toBeVisible()
   const completionItems = completions.locator('.EditorCompletionItem')
@@ -47,10 +35,4 @@ export const expectCompletionItem = async (
   await expect(completionItem).toHaveText(label)
 }
 
-export const releases = [
-  { version: 'v22.11.0' },
-  { version: 'v22.10.0' },
-  { version: 'v20.18.1' },
-  { version: 'v18.20.5' },
-  { version: 'v16.20.2' },
-]
+export const releases = [{ version: 'v22.11.0' }, { version: 'v22.10.0' }, { version: 'v20.18.1' }, { version: 'v18.20.5' }, { version: 'v16.20.2' }]

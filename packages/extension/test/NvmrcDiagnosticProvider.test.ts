@@ -59,15 +59,7 @@ test('provideDiagnostics - invalid version', async () => {
 })
 
 test('provideDiagnostics - known aliases', async () => {
-  for (const alias of [
-    'default',
-    'iojs',
-    'lts/*',
-    'node',
-    'stable',
-    'system',
-    'unstable',
-  ]) {
+  for (const alias of ['default', 'iojs', 'lts/*', 'node', 'stable', 'system', 'unstable']) {
     await expect(getDiagnostics(alias)).resolves.toEqual([])
   }
 })

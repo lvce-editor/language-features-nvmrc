@@ -2,21 +2,11 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": [
-        "scripts/build.js",
-        "scripts/build-static.js",
-        "scripts/computeNodeModulesCacheKey.js"
-      ],
+      "entry": ["scripts/build.js", "scripts/build-static.js", "scripts/computeNodeModulesCacheKey.js"],
       "project": ["*.js", "scripts/*.js"]
     },
     "packages/build": {
-      "entry": [
-        "src/build.js",
-        "src/build-extension.js",
-        "src/build-static.js",
-        "src/dev.js",
-        "test/**/*.test.js"
-      ],
+      "entry": ["src/build.js", "src/build-extension.js", "src/build-static.js", "src/dev.js", "test/**/*.test.js"],
       "project": ["src/**/*.js", "test/**/*.js"]
     },
     "packages/e2e": {
@@ -26,10 +16,7 @@
     "packages/extension": {
       "entry": ["src/languageFeaturesNvmrcMain.ts", "test/**/*.test.ts"],
       "project": ["src/**/*.ts", "test/**/*.ts"],
-      "ignore": [
-        "src/parts/NodeReleaseCompletion/NodeReleaseCompletion.ts",
-        "src/parts/NvmrcDiagnosticProvider/NvmrcDiagnosticProvider.ts"
-      ]
+      "ignore": ["src/parts/NodeReleaseCompletion/NodeReleaseCompletion.ts", "src/parts/NvmrcDiagnosticProvider/NvmrcDiagnosticProvider.ts"]
     },
     "packages/server": {
       "ignoreDependencies": ["@lvce-editor/server"]

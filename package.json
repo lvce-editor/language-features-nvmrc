@@ -20,7 +20,7 @@
   "author": "Lvce Editor",
   "license": "MIT",
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "@types/node": "^26.6.3",
     "eslint": "^10.11.0",
     "knip": "^6.39.0",
@@ -28,6 +28,7 @@
     "typescript": "^6.0.3"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
     "singleQuote": true
   }

@@ -28,11 +28,7 @@ const getEntry = (line: string, rowIndex: number): NvmrcEntry | undefined => {
 
 const isValidOption = (value: string): boolean => {
   const parts = value.split('=')
-  return (
-    parts.length === 2 &&
-    parts[0].trim().length > 0 &&
-    parts[1].trim().length > 0
-  )
+  return parts.length === 2 && parts[0].trim().length > 0 && parts[1].trim().length > 0
 }
 
 export const parse = (text: string): NvmrcParseResult => {

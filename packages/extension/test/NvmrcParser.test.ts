@@ -42,9 +42,7 @@ test('parse - multiple versions', () => {
 })
 
 test('parse - invalid options', () => {
-  expect(
-    NvmrcParser.parse('v20.18.1\nmirror=\nmirror=first\nmirror=second'),
-  ).toEqual({
+  expect(NvmrcParser.parse('v20.18.1\nmirror=\nmirror=first\nmirror=second')).toEqual({
     invalidEntries: [
       {
         columnIndex: 0,

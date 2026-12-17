@@ -16,9 +16,7 @@ afterEach(() => {
 test('provideCompletions', async () => {
   NodeReleaseCache.set([{ version: 'v22.11.0' }, { version: 'v20.18.1' }])
 
-  await expect(
-    NodeReleaseCompletion.provideCompletions(textDocument, 0),
-  ).resolves.toEqual([
+  await expect(NodeReleaseCompletion.provideCompletions(textDocument, 0)).resolves.toEqual([
     {
       detail: 'Node.js version',
       insertText: 'v22.11.0',
