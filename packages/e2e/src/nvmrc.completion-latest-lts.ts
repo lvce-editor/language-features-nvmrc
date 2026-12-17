@@ -1,25 +1,10 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
-import {
-  expectCompletionItem,
-  openNvmrcCompletion,
-} from './_nvmrcCompletion.js'
+import { expectCompletionItem, openNvmrcCompletion } from './_nvmrcCompletion.js'
 
 export const name = 'nvmrc.completion-latest-lts'
 
-export const test: Test = async ({
-  Command,
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Workspace,
-}) => {
-  await openNvmrcCompletion(
-    { Command, Editor, FileSystem, Main, Workspace },
-    [{ version: 'v24.4.1' }, { version: 'v22.17.0' }],
-    'v22',
-  )
+export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Workspace }) => {
+  await openNvmrcCompletion({ Command, Editor, FileSystem, Main, Workspace }, [{ version: 'v24.4.1' }, { version: 'v22.17.0' }], 'v22')
 
   await expectCompletionItem({ expect, Locator }, 0, 'v22.17.0')
 }

@@ -1,9 +1,4 @@
-import {
-  activate as activateExtensionApi,
-  registerCommand,
-  registerCompletionProvider,
-  registerDiagnosticProvider,
-} from '@lvce-editor/api'
+import { activate as activateExtensionApi, registerCommand, registerCompletionProvider, registerDiagnosticProvider } from '@lvce-editor/api'
 import * as NodeReleaseCache from '../NodeReleaseCache/NodeReleaseCache.ts'
 import * as NodeReleaseCompletion from '../NodeReleaseCompletion/NodeReleaseCompletion.ts'
 import * as NvmrcDiagnosticProvider from '../NvmrcDiagnosticProvider/NvmrcDiagnosticProvider.ts'

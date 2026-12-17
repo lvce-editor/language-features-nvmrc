@@ -14,10 +14,7 @@ export const id = 'nvmrc'
 
 export const triggerCharacters: readonly string[] = ['v', '.']
 
-export const provideCompletions = async (
-  _textDocument: TextDocument,
-  _offset: number,
-): Promise<readonly CompletionItem[]> => {
+export const provideCompletions = async (_textDocument: TextDocument, _offset: number): Promise<readonly CompletionItem[]> => {
   const releases = await NodeReleaseCache.get()
   const versions = NodeReleaseVersion.getVersions(releases)
   return versions.map((version, index) => ({

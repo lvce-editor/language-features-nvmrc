@@ -1,21 +1,10 @@
 // cspell:ignore nvmrc
 import type { Test } from '@lvce-editor/test-with-playwright'
-import {
-  expectCompletionItem,
-  openNvmrcCompletion,
-} from './_nvmrcCompletion.js'
+import { expectCompletionItem, openNvmrcCompletion } from './_nvmrcCompletion.js'
 
 export const name = 'nvmrc.completion-ignores-invalid-release'
 
-export const test: Test = async ({
-  Command,
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Workspace,
-}) => {
+export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   await openNvmrcCompletion({ Command, Editor, FileSystem, Main, Workspace }, [
     { version: 'nightly' },
     { version: 'v22' },
