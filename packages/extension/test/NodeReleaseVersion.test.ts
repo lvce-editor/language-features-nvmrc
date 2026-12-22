@@ -11,7 +11,7 @@ test('getVersions', () => {
       { version: 123 },
       {},
     ]),
-  ).toEqual(['v22.11.0', 'v20.18.1'])
+  ).toStrictEqual(['v22.11.0', 'v20.18.1'])
 })
 
 test('hasMatchingVersion', () => {
