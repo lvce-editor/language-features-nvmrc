@@ -8,7 +8,7 @@ test('parse - version with comments and options', () => {
   v20.18.1 # Node.js version
 mirror = https://example.com
 `),
-  ).toEqual({
+  ).toStrictEqual({
     invalidEntries: [],
     versions: [
       {
@@ -22,7 +22,7 @@ mirror = https://example.com
 })
 
 test('parse - multiple versions', () => {
-  expect(NvmrcParser.parse('v20.18.1\nv22.11.0')).toEqual({
+  expect(NvmrcParser.parse('v20.18.1\nv22.11.0')).toStrictEqual({
     invalidEntries: [],
     versions: [
       {
@@ -42,7 +42,7 @@ test('parse - multiple versions', () => {
 })
 
 test('parse - invalid options', () => {
-  expect(NvmrcParser.parse('v20.18.1\nmirror=\nmirror=first\nmirror=second')).toEqual({
+  expect(NvmrcParser.parse('v20.18.1\nmirror=\nmirror=first\nmirror=second')).toStrictEqual({
     invalidEntries: [
       {
         columnIndex: 0,

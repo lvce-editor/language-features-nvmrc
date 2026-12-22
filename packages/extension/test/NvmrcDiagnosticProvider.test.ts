@@ -19,19 +19,19 @@ afterEach(() => {
 test('provideDiagnostics - exact version', async () => {
   NodeReleaseCache.set([{ version: 'v22.11.0' }])
 
-  await expect(getDiagnostics('v22.11.0')).resolves.toEqual([])
+  await expect(getDiagnostics('v22.11.0')).resolves.toStrictEqual([])
 })
 
 test('provideDiagnostics - partial version', async () => {
   NodeReleaseCache.set([{ version: 'v22.11.0' }])
 
-  await expect(getDiagnostics('22')).resolves.toEqual([])
+  await expect(getDiagnostics('22')).resolves.toStrictEqual([])
 })
 
 test('provideDiagnostics - version not found', async () => {
   NodeReleaseCache.set([{ version: 'v22.11.0' }])
 
-  await expect(getDiagnostics('v99.0.0')).resolves.toEqual([
+  await expect(getDiagnostics('v99.0.0')).resolves.toStrictEqual([
     {
       columnIndex: 0,
       endColumnIndex: 7,
@@ -45,7 +45,7 @@ test('provideDiagnostics - version not found', async () => {
 })
 
 test('provideDiagnostics - invalid version', async () => {
-  await expect(getDiagnostics('v24.19.')).resolves.toEqual([
+  await expect(getDiagnostics('v24.19.')).resolves.toStrictEqual([
     {
       columnIndex: 0,
       endColumnIndex: 7,
@@ -60,7 +60,7 @@ test('provideDiagnostics - invalid version', async () => {
 
 test('provideDiagnostics - known aliases', async () => {
   for (const alias of ['default', 'iojs', 'lts/*', 'node', 'stable', 'system', 'unstable']) {
-    await expect(getDiagnostics(alias)).resolves.toEqual([])
+    await expect(getDiagnostics(alias)).resolves.toStrictEqual([])
   }
 })
 
@@ -72,8 +72,8 @@ test('provideDiagnostics - LTS alias', async () => {
     },
   ])
 
-  await expect(getDiagnostics('lts/iron')).resolves.toEqual([])
-  await expect(getDiagnostics('lts/unknown')).resolves.toEqual([
+  await expect(getDiagnostics('lts/iron')).resolves.toStrictEqual([])
+  await expect(getDiagnostics('lts/unknown')).resolves.toStrictEqual([
     {
       columnIndex: 0,
       endColumnIndex: 11,
@@ -87,7 +87,7 @@ test('provideDiagnostics - LTS alias', async () => {
 })
 
 test('provideDiagnostics - missing version', async () => {
-  await expect(getDiagnostics('# comment\nmirror=example')).resolves.toEqual([
+  await expect(getDiagnostics('# comment\nmirror=example')).resolves.toStrictEqual([
     {
       columnIndex: 0,
       endColumnIndex: 0,
@@ -101,7 +101,7 @@ test('provideDiagnostics - missing version', async () => {
 })
 
 test('provideDiagnostics - multiple versions', async () => {
-  await expect(getDiagnostics('v20.18.1\nv22.11.0')).resolves.toEqual([
+  await expect(getDiagnostics('v20.18.1\nv22.11.0')).resolves.toStrictEqual([
     {
       columnIndex: 0,
       endColumnIndex: 8,
